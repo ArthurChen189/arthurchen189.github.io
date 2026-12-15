@@ -18,7 +18,7 @@
 
   </title>
 
-  <meta name="generator" content="Hugo 0.163.0"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="generator" content="Hugo 0.172.3"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="author" content="Arthur Chen" />
   <meta
     name="description"
@@ -255,7 +255,7 @@ International Conference on Learning Representations (ICLR), 2026. 🔗 https://
           <link
             rel="stylesheet"
             href="/css/katex.min.css"
-            integrity="sha512-&#43;FTNPLmh780SGD16kDptGwenNylwDZxJ3yDMXdVkL4ooD44wM4mAKFcdbGvxpedNTfHEDayXrhr8G3iuzk&#43;HsQ=="
+            integrity="sha512-cY01S0EQUwBvX&#43;qFNs77UQcmePAaTnsTKoipGYgOQUXwCdqtQcW&#43;bnxg5r9iFnFgMUEoGapXXOWUw8WlSoIdZw=="
             crossorigin="anonymous"
           />
         
@@ -539,10 +539,10 @@ Performs a short persona-/goal-driven exploratory phase to extract <em>environme
 <img src="/images/gtta/pa_overview.png" alt="Syntactic Alignment" width="70%" height="auto">
 A four-step procedure adapts the LLM agent online via a lightweight adaptation vector:
 <ol>
-<li><strong>Initialization:</strong> Create an adaptation vector <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03785em;">δ</span></span></span></span> at the beginning of each episode.</li>
+<li><strong>Initialization:</strong> Create an adaptation vector <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span> at the beginning of each episode.</li>
 <li><strong>Interaction:</strong> As the agent performs the task, it receives instructions and feedback from the environment.</li>
-<li><strong>Update:</strong> After each move, update <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03785em;">δ</span></span></span></span> so the agent’s outputs better align with the environment’s style.</li>
-<li><strong>Action Generation:</strong> Use the updated <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03785em;">δ</span></span></span></span> to help the agent generate improved actions as it continues.</li>
+<li><strong>Update:</strong> After each move, update <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span> so the agent’s outputs better align with the environment’s style.</li>
+<li><strong>Action Generation:</strong> Use the updated <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span> to help the agent generate improved actions as it continues.</li>
 </ol>
 <hr>
 <h3 id="-dynamics-grounding-dg">🔎 Dynamics Grounding (DG)</h3>
