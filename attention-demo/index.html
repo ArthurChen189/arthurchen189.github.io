@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attention temperature demo</title>
+<style>
+  :root { --bg: #fbfaf7; --ink: #22252a; --muted: #676c74; --line: #dcd9d1; --bar: #2f6f73; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17191c; --ink: #e9e7e2; --muted: #a0a4ab; --line: #34383e; --bar: #6bb5b5; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 Georgia, "Times New Roman", serif; }
+  main { max-width: 620px; margin: 0 auto; padding: 56px 20px; }
+  h1 { font-size: 1.8rem; line-height: 1.25; margin: 0 0 12px; }
+  p { margin: 0 0 20px; }
+  .row { display: grid; grid-template-columns: 64px 1fr 56px; gap: 12px; align-items: center; margin: 10px 0; }
+  .track { height: 22px; border-bottom: 1px solid var(--line); }
+  .fill { height: 100%; background: var(--bar); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .control { margin: 32px 0; }
+  label { display: flex; justify-content: space-between; }
+  input { width: 100%; accent-color: var(--bar); margin-top: 8px; }
+  .note { color: var(--muted); font-size: .92rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>How temperature changes attention</h1>
+  <p>Attention turns scores into weights that add up to 100%. Temperature sets how sharply the weights favor the highest score. Move the slider to see it.</p>
+  <div class="control">
+    <label for="temp"><span>Temperature</span><output id="value" for="temp"></output></label>
+    <input id="temp" type="range" min="0.2" max="5" step="0.1" value="1">
+  </div>
+  <div id="bars"></div>
+  <p class="note" style="margin-top:28px">The words and scores are made up for illustration. Each weight is exp(score / temperature), divided by the sum over all words.</p>
+</main>
+<script>
+  const items = [["The", 0.5], ["cat", 3], ["sat", 2], ["on", 0.2], ["mats", 1.4]];
+  const bars = document.getElementById("bars");
+  const temp = document.getElementById("temp");
+  const rows = items.map(([word]) => {
+    const row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML = '<span></span><div class="track"><div class="fill"></div></div><span class="num"></span>';
+    row.firstChild.textContent = word;
+    bars.append(row);
+    return row;
+  });
+  function draw() {
+    const t = Number(temp.value);
+    const e = items.map(([, score]) => Math.exp(score / t));
+    const sum = e.reduce((a, b) => a + b, 0);
+    e.forEach((v, i) => {
+      const pct = (100 * v / sum).toFixed(1) + "%";
+      rows[i].querySelector(".fill").style.width = pct;
+      rows[i].querySelector(".num").textContent = pct;
+    });
+    document.getElementById("value").textContent = t.toFixed(1);
+  }
+  temp.addEventListener("input", draw);
+  draw();
+</script>
+</body>
+</html>
