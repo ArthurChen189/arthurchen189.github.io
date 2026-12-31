@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#161816">
 <title>五个城里人，集体放假 · New Mexico</title>
-<meta name="description" content="从阿尔伯克基到陶斯，五个朋友在新墨西哥州的五天。">
+<meta name="description" content="从 Albuquerque 到 Taos，五个朋友在 New Mexico 的五天。">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#161816;color:#faf3e6;font:16px/1.45 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100svh;display:grid;align-items:center}
@@ -18,18 +18,19 @@ h1{font-size:clamp(23px,3.4vw,38px);letter-spacing:.045em;margin:8px 0 18px;line
 video{background:#090b09;width:100%;display:block;aspect-ratio:16/9;border-radius:8px}
 [hidden]{display:none}
 nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:18px 0 21px}
-button{background:none;color:#e6e2da;border:0;border-top:2px solid #44463f;text-align:left;font-size:14px;font-weight:500;line-height:1.5;font-family:inherit;cursor:pointer;padding:10px 0 3px}
+button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-width:0;background:none;color:#e6e2da;border:0;border-top:2px solid #44463f;text-align:left;font-size:14px;font-weight:500;line-height:1.5;font-family:inherit;cursor:pointer;padding:10px 0 3px}
+button span{text-wrap:balance}
 small{display:block;margin-bottom:4px;letter-spacing:.06em}
 button[aria-current],button[aria-current] small,button:hover{border-color:#ffac68;color:#ffb675}
 footer{font-size:12px;flex-wrap:wrap;gap:6px}
 a{color:inherit;text-underline-offset:4px}
 a:hover{color:#fff}
 :focus-visible{outline:2px solid #ffb675;outline-offset:3px}
-@media(max-width:650px){
+@media(max-width:760px){
  main{padding:24px 0;width:92%}
  .mark,time{font-size:10px}
  nav{display:flex;flex-direction:column;gap:0}
- button{display:flex;align-items:center;gap:24px;padding:12px 4px;border-top-width:1px;font-size:15px}
+ button{flex-direction:row;align-items:center;gap:16px;padding:12px 4px;border-top-width:1px;font-size:15px}
  small{margin:0}
  button::after{content:"▶";font-size:10px;margin-left:auto}
 }
@@ -43,15 +44,15 @@ a:hover{color:#fff}
 <time datetime="2026-12-21">2026.12.21 – 12.25</time>
 </header>
 <h1>五个城里人，集体放假</h1>
-<video aria-label="新墨西哥州五日游" src="film.mp4?v=43b4618cb6" poster="poster.jpg?v=d18c275349" controls playsinline preload="metadata">请用下方链接打开视频。</video>
+<video aria-label="New Mexico 五日游" src="film.mp4?v=58663d0dbe" poster="poster.jpg?v=d18c275349" controls playsinline preload="metadata">请用下方链接打开视频。</video>
 <nav aria-label="按旅行日期播放" hidden>
-<button data-frame="0" aria-current="true"><small>12.21</small>阿尔伯克基集合</button>
-<button data-frame="259"><small>12.22</small>老街与白沙</button>
-<button data-frame="1164"><small>12.23</small>哈奇、湿地与圣菲</button>
-<button data-frame="1708"><small>12.24</small>平安夜去班德利尔</button>
-<button data-frame="2173"><small>12.25</small>陶斯与格兰德河峡谷</button>
+<button data-frame="0" aria-current="true"><small>12.21</small><span lang="en">Albuquerque</span></button>
+<button data-frame="259"><small>12.22</small><span lang="en">Mesilla · White&nbsp;Sands</span></button>
+<button data-frame="1164"><small>12.23</small><span lang="en">Hatch · Bosque&nbsp;del&nbsp;Apache · Santa&nbsp;Fe</span></button>
+<button data-frame="1708"><small>12.24</small><span lang="en">Bandelier · Santa&nbsp;Fe</span></button>
+<button data-frame="2173"><small>12.25</small><span lang="en">Taos · Rio&nbsp;Grande&nbsp;Gorge</span></button>
 </nav>
-<footer><span>配乐 &nbsp; 廖世诚《做个城里人不容易》</span><a href="film.mp4?v=43b4618cb6" download="New-Mexico-v6.mp4">下载影片 ↓</a></footer>
+<footer><span>配乐 &nbsp; 廖世诚《做个城里人不容易》</span><a href="film.mp4?v=58663d0dbe" download="New-Mexico-v6.mp4">下载影片 ↓</a></footer>
 </main>
 <script>
 const film=document.querySelector('video');
