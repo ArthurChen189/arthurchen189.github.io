@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five Days in New Mexico</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1150px;padding:4vw 4vw 3rem;color:#fff6e5;background:#131c24;font:16px/1.6 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.3rem 1rem}
+h1{font:normal clamp(28px,4.5vw,55px)/1.2 Georgia,serif;margin:0}
+small,time{font:13px monospace;letter-spacing:.08em;color:#eec194}
+video{display:block;width:100%;max-height:70vh;aspect-ratio:16/9;background:#090e13;margin:1.5rem 0}
+nav{display:flex;flex-wrap:wrap;gap:.6rem}
+button{background:none;border:1px solid #47535c;color:inherit;border-radius:5px;padding:10px 14px;cursor:pointer;font:inherit}
+button:hover,button[aria-current=true]{background:#293845;border-color:#eec194}
+footer{margin-top:2rem;border-top:1px solid #47535c;padding-top:1rem;color:#abb8bf;font-size:14px}
+a{color:inherit}
+</style>
+<header><h1>Five Days in New Mexico</h1><small>21 — 25 DEC 2026 &nbsp; / &nbsp; 06:00</small></header>
+<video controls playsinline preload="metadata" poster="poster.jpg" src="film.mp4"></video>
+<nav aria-label="章节"></nav>
+<footer>Music by <a href="https://www.scottbuckley.com.au/">Scott Buckley</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Edited and mixed for this film<br>
+Simplicity · The Climb · Origami · Sunday Smooth · In This Moment</footer>
+<script>
+const v=document.querySelector('video'), nav=document.querySelector('nav')
+const cues=[[0,'序幕'],[16,'Albuquerque & Mesilla'],[65,'White Sands'],[145,'Hatch & Bosque del Apache'],[210,'Bandelier & Santa Fe'],[275,'Taos & Rio Grande Gorge'],[338,'尾声']]
+for(const [t,name] of cues){
+ const b=document.createElement('button')
+ const time=document.createElement('time')
+ time.textContent=new Date(t*1000).toISOString().slice(14,19)
+ b.append(time,'  '+name)
+ b.onclick=()=>{v.currentTime=t;v.play()}
+ nav.append(b)
+}
+v.ontimeupdate=()=>cues.forEach(([t],i)=>nav.children[i].setAttribute('aria-current',t<=v.currentTime&&v.currentTime<(cues[i+1]?.[0]??Infinity)))
+</script>
+</html>
