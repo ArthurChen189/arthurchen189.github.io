@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#161816">
+<title>五个城里人，集体放假 · New Mexico</title>
+<meta name="description" content="从阿尔伯克基到陶斯，五个朋友在新墨西哥州的五天。">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#161816;color:#faf3e6;font:16px/1.45 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100svh;display:grid;align-items:center}
+main{width:min(92%,1120px,max(680px,calc((100svh - 252px)*1.77778)));margin:auto;padding:28px 0}
+header,footer,.mark{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mark,time,small{font:600 11px/1.4 ui-monospace,monospace;letter-spacing:.13em}
+.mark{color:#ffb675;gap:9px;letter-spacing:.19em}
+time,small,footer{color:#b6b5aa}
+h1{font-size:clamp(23px,3.4vw,38px);letter-spacing:.045em;margin:8px 0 18px;line-height:1.3}
+video{background:#090b09;width:100%;display:block;aspect-ratio:16/9;border-radius:8px}
+[hidden]{display:none}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:18px 0 21px}
+button{background:none;color:#e6e2da;border:0;border-top:2px solid #44463f;text-align:left;font-size:14px;font-weight:500;line-height:1.5;font-family:inherit;cursor:pointer;padding:10px 0 3px}
+small{display:block;margin-bottom:4px;letter-spacing:.06em}
+button[aria-current],button[aria-current] small,button:hover{border-color:#ffac68;color:#ffb675}
+footer{font-size:12px;flex-wrap:wrap;gap:6px}
+a{color:inherit;text-underline-offset:4px}
+a:hover{color:#fff}
+:focus-visible{outline:2px solid #ffb675;outline-offset:3px}
+@media(max-width:650px){
+ main{padding:24px 0;width:92%}
+ .mark,time{font-size:10px}
+ nav{display:flex;flex-direction:column;gap:0}
+ button{display:flex;align-items:center;gap:24px;padding:12px 4px;border-top-width:1px;font-size:15px}
+ small{margin:0}
+ button::after{content:"▶";font-size:10px;margin-left:auto}
+}
+@media(orientation:landscape) and (max-height:500px){main{padding:0;width:100%}header,h1,footer,nav{display:none}video{height:100svh;object-fit:contain}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="mark"><svg width="42" height="27" viewBox="0 0 42 27" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="23" cy="10" r="7" fill="currentColor" stroke="none"/><path d="M1 18Q12 8 25 19T41 19M16 24Q30 11 41 15M2 24Q7 19 14 20"/></svg>NEW MEXICO</div>
+<time datetime="2026-12-21">2026.12.21 – 12.25</time>
+</header>
+<h1>五个城里人，集体放假</h1>
+<video aria-label="新墨西哥州五日游" src="film.mp4" poster="poster.jpg" controls playsinline preload="metadata">请用下方链接打开视频。</video>
+<nav aria-label="按旅行日期播放" hidden>
+<button data-frame="0" aria-current="true"><small>12.21</small>阿尔伯克基集合</button>
+<button data-frame="259"><small>12.22</small>老街与白沙</button>
+<button data-frame="1164"><small>12.23</small>哈奇、湿地与圣菲</button>
+<button data-frame="1708"><small>12.24</small>平安夜去班德利尔</button>
+<button data-frame="2173"><small>12.25</small>陶斯与格兰德河峡谷</button>
+</nav>
+<footer><span>配乐 &nbsp; 廖世诚《做个城里人不容易》</span><a href="film.mp4" download="New-Mexico-v6.mp4">下载影片 ↓</a></footer>
+</main>
+<script>
+const film=document.querySelector('video');
+const days=Array.from(document.querySelectorAll('button'));
+const start=button=>Number(button.dataset.frame)/24;
+function syncDay(){
+ const current=days.filter(day=>start(day)<=film.currentTime+.001).pop();
+ for(const day of days){
+  if(day===current) day.setAttribute('aria-current','true');
+  else day.removeAttribute('aria-current');
+ }
+}
+for(const day of days) day.onclick=()=>{
+ film.currentTime=start(day);
+ film.play().catch(()=>film.focus());
+};
+film.addEventListener('timeupdate',syncDay);
+film.addEventListener('seeked',syncDay);
+document.querySelector('nav').hidden=false;
+</script>
+</body>
+</html>
